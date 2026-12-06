@@ -580,6 +580,41 @@
       .premium-guide-card { flex-direction: column; align-items: flex-start; }
       .premium-guide-icon { min-height: 0; padding: .5rem .8rem; font-size: 1.8rem; }
     }
+
+    /* Analyzer demo promotion: compact, distinct from the premium e-book. */
+    .analyzer-demo-card {
+      max-width: var(--panel-width);
+      margin: 1rem auto;
+      padding: 1.05rem 1.3rem;
+      border: 1px solid rgba(0,255,102,.48);
+      border-radius: 12px;
+      background: #171d19;
+      box-shadow: 0 0 10px rgba(0,255,102,.15);
+      line-height: 1.55;
+    }
+    .analyzer-demo-card h2 {
+      font-size: 1.35rem;
+      line-height: 1.3;
+      color: #00ff66;
+      margin: 0 0 .4rem;
+    }
+    .analyzer-demo-card p {
+      color: #e6ffe6;
+      margin: .4rem 0;
+    }
+    .analyzer-demo-card .analyzer-demo-label {
+      color: #b8ffd2;
+      font-weight: 700;
+      font-size: .85rem;
+      letter-spacing: .03em;
+    }
+    .analyzer-demo-card .practice-feature-button {
+      margin-top: .55rem;
+      padding: .55rem .9rem;
+    }
+    @media (max-width: 900px) {
+      .analyzer-demo-card { margin: 1rem; }
+    }
   </style>
 
   <!-- Shared privacy choices: optional Analytics loads only after opt-in. -->
@@ -670,6 +705,16 @@
       <a class="practice-feature-button" href="typing-master-guide.html">Explore the Premium E-book →</a>
       <p class="premium-guide-note">Optional guide. All typing tests and free lessons remain free.</p>
     </div>
+  </section>
+
+
+  <!-- NEW: free Analyzer demo, placed near the top without replacing existing promotions. -->
+  <section class="analyzer-demo-card" aria-labelledby="analyzer-demo-title">
+    <p class="analyzer-demo-label">FREE EXPERIMENTAL TOOL · NO PURCHASE REQUIRED</p>
+    <h2 id="analyzer-demo-title">⌨️ Discover Your Typing Mistakes – Free Analyzer</h2>
+    <p>Go beyond a basic WPM score. Try a short typing assessment to see your speed, accuracy, frequently missed keys, and simple practice suggestions.</p>
+    <a class="practice-feature-button" href="typing-performance-analyzer.html">Try the Free Typing Analyzer →</a>
+    <p style="font-size:.9rem;color:#c6eccf;">Early demo: detailed historical charts and advanced reports are planned, not available yet. No payment or account needed.</p>
   </section>
 
   <section class="practice-feature-card" aria-labelledby="timed-practice-title">
