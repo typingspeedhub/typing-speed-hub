@@ -6,21 +6,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
   <!-- UPDATED: slightly stronger homepage meta for CTR -->
-  <meta name="description" content="Take a free typing speed test (WPM + accuracy), practice daily drills, and improve faster with games and practical typing tips. Fun for all levels, from beginners to pros!">
+  <meta name="description" content="Take a free online typing speed test for 1 or 5 minutes. Check your WPM and accuracy in English, German or Hungarian and track your typing progress.">
   <meta name="author" content="Tibor Győry">
-  <title>Typing Speed Test + Practice | Typing Speed Hub</title>
+  <title>Free Typing Speed Test – 1 &amp; 5 Minute WPM Test | Typing Speed Hub</title>
+  <link rel="canonical" href="https://typingspeedhub.com/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
 
   <!-- Google AdSense -->
   
 
   <!-- Structured data -->
    <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Typing Speed Hub",
-    "url": "https://typingspeedhub.com/"
-  }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "Typing Speed Hub",
+      "url": "https://typingspeedhub.com/"
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Free Typing Speed Test",
+      "url": "https://typingspeedhub.com/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "description": "Free 1-minute and 5-minute typing speed test with WPM and accuracy in English, German and Hungarian.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
   </script>
 
   <style>
@@ -615,6 +634,48 @@
     @media (max-width: 900px) {
       .analyzer-demo-card { margin: 1rem; }
     }
+    /* Keep the main test clear of side navigation on narrower screens. */
+    .hero h1 {
+      max-width: var(--panel-width);
+      margin: .4rem auto .7rem;
+      padding: 0 1rem;
+      font-size: clamp(1.7rem, 3.2vw, 2.6rem);
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+      box-sizing: border-box;
+    }
+
+    .typing-test select,
+    .typing-test button,
+    .typing-test textarea {
+      box-sizing: border-box;
+      max-width: 100%;
+    }
+
+    #typing-test { scroll-margin-top: 64px; }
+
+    @media (max-width: 1490px) {
+      body { padding-top: 56px; }
+      .top-links {
+        position: static;
+        max-width: var(--panel-width);
+        margin: 1rem auto;
+        padding: 1rem;
+        box-sizing: border-box;
+        background: #1e1e1e;
+        border-radius: 10px;
+        gap: 1rem;
+        pointer-events: auto;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .top-links { margin: 1rem; }
+      .typing-test { padding: 1rem; }
+      #results { overflow-x: auto; }
+      #resultsTable { min-width: 480px; }
+      .practice-step, .practice-feature-point, .premium-guide-copy { overflow-wrap: anywhere; }
+    }
   </style>
 
   <!-- Shared privacy choices: optional Analytics loads only after opt-in. -->
@@ -632,40 +693,14 @@
     <a href="?lang=de" data-lang="de" aria-label="Deutsch">DE</a>
   </div>
 
-  <div class="top-links">
-    <div>
-      <strong>Explore</strong><br/>
-      <a href="articles.html">📚 Articles</a><br/>
-      <a href="guides.html">📖 Guides</a><br/>
-      <a href="free-typing-speed-starter-guide.html">📘 Free Typing Guide</a><br/>
-      <a href="typing-master-guide.html">📗 Premium Typing Guide</a><br/>
-      <a href="typing-tips.html">⌨️ Typing Tips</a><br/>
-      <a href="statistics.html">📊 Statistics</a><br/>
-      <a href="tools.html">🛠 Tools</a><br/>
-     <a href="touch-typing-lessons.html" class="practice-nav-link">⌨️ Touch Typing Lessons</a><br/>
-     <a href="numbers-symbols-practice.html" class="practice-nav-link">🔢 Numbers &amp; Symbols</a><br/>
-     <a href="typing-practice.html" class="practice-nav-link">🎯 Typing Practice</a><br/>
-     <a href="typing-progress-tracker.html" class="practice-nav-link">📈 Progress Tracker</a><br/>
-    </div>
-
-    <div>
-      <strong>Info</strong><br/>
-      <a href="about.html">About</a><br/>
-      <a href="contact.html">Contact</a><br/>
-      <a href="privacy-policy.html">Privacy Policy</a><br/>
-      <a href="terms-and-conditions.html">Terms &amp; Conditions</a><br/>
-      <a href="impressum.html">Impressum</a>
-    </div>
-  </div>
-
   <div class="hero">
-    <h1>Typing Speed Hub</h1>
+    <h1>Free Typing Speed Test – Check Your WPM and Accuracy</h1>
     <p class="subtitle">
-      Test your typing speed, improve accuracy, and track your progress with simple tools and guides.
+      Take a free 1-minute or 5-minute typing test on Typing Speed Hub. Choose English, German or Hungarian and your difficulty level, measure your words per minute (WPM) and accuracy, and save your results in your browser.
     </p>
   </div>
 
-  <div class="typing-test">
+  <div class="typing-test" id="typing-test" aria-label="Free online typing speed test">
     <label for="langSelect">Language:</label>
     <select id="langSelect" onchange="setLanguage(this.value)">
       <option value="en">English</option>
@@ -686,7 +721,7 @@
       <option value="300">5 minutes</option>
     </select>
 
-    <button onclick="startTest()">Start</button>
+    <button onclick="startTest()">Start Typing Test</button>
     <button type="button" onclick="finishTest()" id="finishBtn" class="hidden">Finish</button>
 
     <p id="timerDisplay"></p>
@@ -716,6 +751,32 @@
     <a class="practice-feature-button" href="typing-performance-analyzer.html">Try the Free Typing Analyzer →</a>
     <p style="font-size:.9rem;color:#c6eccf;">Early demo: detailed historical charts and advanced reports are planned, not available yet. No payment or account needed.</p>
   </section>
+
+  <div class="top-links">
+    <div>
+      <strong>Explore</strong><br/>
+      <a href="articles.html">📚 Articles</a><br/>
+      <a href="guides.html">📖 Guides</a><br/>
+      <a href="free-typing-speed-starter-guide.html">📘 Free Typing Guide</a><br/>
+      <a href="typing-master-guide.html">📗 Premium Typing Guide</a><br/>
+      <a href="typing-tips.html">⌨️ Typing Tips</a><br/>
+      <a href="statistics.html">📊 Statistics</a><br/>
+      <a href="tools.html">🛠 Tools</a><br/>
+     <a href="touch-typing-lessons.html" class="practice-nav-link">⌨️ Touch Typing Lessons</a><br/>
+     <a href="numbers-symbols-practice.html" class="practice-nav-link">🔢 Numbers &amp; Symbols</a><br/>
+     <a href="typing-practice.html" class="practice-nav-link">🎯 Typing Practice</a><br/>
+     <a href="typing-progress-tracker.html" class="practice-nav-link">📈 Progress Tracker</a><br/>
+    </div>
+
+    <div>
+      <strong>Info</strong><br/>
+      <a href="about.html">About</a><br/>
+      <a href="contact.html">Contact</a><br/>
+      <a href="privacy-policy.html">Privacy Policy</a><br/>
+      <a href="terms-and-conditions.html">Terms &amp; Conditions</a><br/>
+      <a href="impressum.html">Impressum</a>
+    </div>
+  </div>
 
   <section class="practice-feature-card" aria-labelledby="timed-practice-title">
     <h2 id="timed-practice-title">🎯 Timed Typing Practice</h2>
@@ -768,7 +829,7 @@
       </span>
       </a>
       
-     <a href="index.html" class="practice-step">
+     <a href="#typing-test" class="practice-step">
         <span class="step-number">1</span>
         <span class="step-content">
           <strong>Take a 1-minute typing test</strong>
@@ -779,8 +840,8 @@
       <a href="wpm-calculator.html" class="practice-step">
         <span class="step-number">2</span>
         <span class="step-content">
-          <strong>Check your WPM and accuracy</strong>
-          <span>Use your result to understand your real typing speed and compare it with practical benchmarks.</span>
+          <strong>Calculate your WPM</strong>
+          <span>Use your character count and test time to calculate your typing speed.</span>
         </span>
       </a>
 
@@ -888,15 +949,28 @@
 
     <h3>How the Typing Speed Test Works</h3>
     <p>
-      Our typing speed test allows you to measure your performance in real time. You can select your preferred language, difficulty level,
-      and test duration before starting. Once the test begins, you type a given text while the system tracks your typing speed, accuracy,
-      and error rate.
+      Choose a 1-minute or 5-minute test, your preferred language and a beginner, intermediate or advanced difficulty level. Select Start Typing Test and type the displayed passage as accurately as you can. The timer begins immediately, and your WPM and accuracy are shown at the end.
     </p>
 
     <p>
       At the end of each test, you receive clear results including words per minute (WPM) and accuracy percentage.
       These metrics help you understand your current level and identify areas that need improvement.
-      The test is suitable for short practice sessions as well as longer, more focused training runs.
+      The 1-minute test is useful for a quick baseline, while the 5-minute test helps you compare consistency over a longer session.
+    </p>
+
+    <h3>How Are WPM and Typing Accuracy Calculated?</h3>
+    <p>
+      The test counts characters that match the displayed text at the same position.
+      WPM is calculated as correct characters divided by five, then divided by elapsed time in minutes.
+      Accuracy is the percentage of typed characters that match the displayed text.
+      For example, 250 correct characters in 60 seconds equals 50 WPM.
+      Different typing sites may use different error rules, so compare results from the same test and settings.
+    </p>
+    <p>
+      For manual calculations, use the <a href="wpm-calculator.html">WPM calculator</a> or
+      <a href="cpm-calculator.html">characters per minute calculator</a>.
+      Compare your score with <a href="what-is-a-good-wpm-by-age-and-job.html">suggested typing speed goals</a>
+      and read the <a href="average-typing-speed-statistics-2024.html">average typing speed research guide</a>.
     </p>
 
     <h3>Track Your Progress and Build Consistency</h3>
@@ -963,7 +1037,7 @@
 
     <p>
       <strong>Quick next steps:</strong>
-      <a href="index.html">take a 1-minute typing test</a>,
+      <a href="#typing-test">take a free typing speed test</a>,
       then follow the <a href="10-minute-typing-drill.html">10-minute drill</a>
       or the <a href="increase-typing-speed-7days.html">7-day plan</a>.
     </p>
@@ -1203,7 +1277,8 @@
       const allowed = ['en','hu','de'];
       currentLang = allowed.includes(lang) ? lang : 'en';
       localStorage.setItem('lang', currentLang);
-      document.documentElement.lang = currentLang;
+      document.getElementById("sentenceDisplay").lang = currentLang;
+      document.getElementById("inputArea").lang = currentLang;
 
       const sel = document.getElementById('langSelect');
       if (sel) sel.value = currentLang;
